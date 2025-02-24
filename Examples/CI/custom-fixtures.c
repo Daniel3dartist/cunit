@@ -20,12 +20,12 @@ CU_Fixture custom_session_color = {
     reset_color,
     };
 
-static void begin_suite() {
+static void begin_suite(void) {
   CU_Suite *cur_suite = CU_get_current_suite();
   printf("\n\t\t Begin fixture for Suite %s\n", cur_suite->pName);
 }
 
-static void end_suite() {
+static void end_suite(void) {
     CU_Suite *cur_suite = CU_get_current_suite();
     printf("\n\t\t End fixture for Suite %s\n", cur_suite->pName);
 }
