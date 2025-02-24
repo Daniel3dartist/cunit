@@ -49,9 +49,9 @@ CU_Fixture custom_suite_fixture = {
 
 void skip_on_windows(void) {
 #ifdef WIN32
-  CU_SKIP("not windows");
   CU_Test *cur_test = CU_get_current_test();
   fprintf(stderr, "Skipping test '%s' : Non-Windows only\n", cur_test->pName);
+  CU_SKIP("not windows");
 #endif
 }
 
