@@ -52,6 +52,7 @@ struct CU_Fixture {
  unsigned int uiCallCount;
  CU_BOOL fActive;
  CU_Fixture *pNextFixture;
+ CU_Fixture *pPrevFixture;
 };
 
 

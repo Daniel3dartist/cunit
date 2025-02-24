@@ -44,6 +44,7 @@ static void save_fixture(CU_Fixture *fixture) {
   if (prev_fixture != NULL) {
     // append
     prev_fixture->pNextFixture = fixture;
+    fixture->pPrevFixture = prev_fixture;
   } else {
     known_fixtures = fixture;
   }
@@ -101,6 +102,16 @@ void CU_UseFixture(CU_Fixture* pfixture)
 
 void CU_ResetFixtures(const CU_Fixture_Scope scope) {
   CU_Fixture *cur_fixture = known_fixtures;
+  CU_Fixture *last_fixture = NULL;
+  // go to the last fixture
+  while (cur_fixture != NULL) {
+    last_fixture = cur_fixture;
+    cur_fixture = cur_fixture->pNextFixture;
+  }
+
+  cur_fixture = last_fixture;
+
+  // teardown in reverse order
   while (cur_fixture != NULL) {
     if (cur_fixture->fActive && cur_fixture->eScope == scope) {
       // shutdown
@@ -109,6 +120,6 @@ void CU_ResetFixtures(const CU_Fixture_Scope scope) {
       }
       cur_fixture->fActive = CU_FALSE;
     }
-    cur_fixture = cur_fixture->pNextFixture;
+    cur_fixture = cur_fixture->pPrevFixture;
   }
 }
