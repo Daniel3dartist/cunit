@@ -16,7 +16,7 @@ static void begin_complex_fixture(void) {
   // called on each use at the start of the fixture scope, set some values to be used during tests.
   if (complex_custom_fixture.fixture_number == 0) {
     // only seed the rng on the first ever use
-    srand(time(NULL));
+    srand((unsigned int)(time(NULL) & 0xffff));
   }
   complex_custom_fixture.fixture_number = 1 + (rand() % 100);
   complex_custom_fixture.fixture_data = (char*)malloc(255); // free this later in the teardown
