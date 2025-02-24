@@ -44,3 +44,33 @@ CU_Fixture custom_suite_fixture = {
   begin_suite,
   end_suite,
 };
+
+/* simple skipper fixtures */
+
+void skip_on_windows(void) {
+#ifdef WIN32
+  CU_SKIP("not windows");
+  CU_Test *cur_test = CU_get_current_test();
+  fprintf(stderr, "Skipping test '%s' : Non-Windows only\n", cur_test->pName);
+#endif
+}
+
+void skip_on_non_windows(void) {
+#ifndef WIN32
+  CU_Test *cur_test = CU_get_current_test();
+  fprintf(stderr, "Skipping test '%s' : requires Windows\n", cur_test->pName);
+  CU_SKIP("windows");
+#endif
+}
+
+CU_Fixture only_windows_fixture = {
+  "only windows",
+  CU_ScopeFunction,
+  skip_on_non_windows
+};
+
+CU_Fixture not_windows_fixture = {
+  "not windows",
+  CU_ScopeFunction,
+  skip_on_windows
+};

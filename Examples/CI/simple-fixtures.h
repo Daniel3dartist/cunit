@@ -9,5 +9,7 @@
 
 extern CU_Fixture custom_session_fixture;
 extern CU_Fixture custom_suite_fixture;
+extern CU_Fixture only_windows_fixture;
+extern CU_Fixture not_windows_fixture;
 
 #endif //CUNIT_SIMPLE_FIXTURES_H

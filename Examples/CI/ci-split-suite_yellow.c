@@ -22,7 +22,19 @@ static void test_yellow_cheese(void) {
   fprintf(stderr, "\n");
 }
 
+static void test_only_windows(void) {
+  CU_UseFixture(&only_windows_fixture);
+  fprintf(stderr, "this only runs on windows\n");
+}
+
+static void test_not_windows(void) {
+  CU_UseFixture(&not_windows_fixture);
+  fprintf(stderr, "this cant run on windows\n");
+}
+
 CU_CI_AUTO_SUITE(suite_yellow,
             CUNIT_CI_TEST(test_yellow_jacket),
-            CUNIT_CI_TEST(test_yellow_cheese)
+            CUNIT_CI_TEST(test_yellow_cheese),
+            CUNIT_CI_TEST(test_only_windows),
+            CUNIT_CI_TEST(test_not_windows)
             )
