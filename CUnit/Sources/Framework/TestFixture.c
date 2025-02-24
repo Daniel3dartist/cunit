@@ -62,7 +62,7 @@ static void enter_fixture(CU_Fixture *fixture) {
       }
     break;
     case CU_ScopeSuite:
-      if (cur_suite && cur_suite->fInSetUp || fixture->fActive == CU_FALSE) {
+      if (cur_suite && (cur_suite->fInSetUp || fixture->fActive == CU_FALSE)) {
         call_setup = CU_TRUE;
       }
       break;
