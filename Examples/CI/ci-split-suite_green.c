@@ -1,9 +1,13 @@
 #include "CUnit/CUnitCI.h"
 #include "ci-split-common.h"
+#include "simple-fixtures.h"
+#include "custom-fixtures.h"
 
 CU_TEST_SETUP() { shared_setup_function(); }
 CU_SUITE_SETUP() {
+    CU_UseFixture(&custom_session_fixture);
     CU_UseFixture(&custom_suite_fixture);
+    CU_UseFixture(&complex_custom_fixture.fixture);
     return shared_setup_suite();
 }
 

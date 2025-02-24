@@ -13,10 +13,10 @@
  */
 
 #include "CUnit/CUnitCI.h"
-#include "custom-fixtures.h"
+#include "simple-fixtures.h"
 
 static void test_one(void) {
-    CU_UseFixture(&custom_session_color);
+    CU_UseFixture(&custom_session_fixture);
     CU_ASSERT_FATAL(1);
 }
 

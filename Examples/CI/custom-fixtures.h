@@ -7,12 +7,9 @@
 #ifndef CUSTOM_FIXTURES_H
 #define CUSTOM_FIXTURES_H
 
-extern CU_Fixture custom_session_color;
-extern CU_Fixture custom_suite_fixture;
-
 typedef struct ComplexCustomFixture {
     int fixture_number;
-    const char *fixture_data;
+    char *fixture_data;
     CU_Fixture fixture;
 } ComplexCustomFixture;
 

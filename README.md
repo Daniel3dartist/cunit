@@ -174,6 +174,52 @@ CUNIT_CI_RUN("my-suite",
              );
 ```
 
+## Fixtures
+
+CUnit 3.5 introduces "fixtures" in a similar way to pytest. You may have session, suite and test scoped fixtures that are called on first use and torn down automatically when the session/suite/test ends.
+
+You can define fixtures in library files and re-use them in many suites. 
+
+```
+#include <stdio.h>
+#include "CUnit/CUnit.h"
+
+static void begin_suite(void) {
+  CU_Suite *cur_suite = CU_get_current_suite();
+  fprintf(stderr,"\n\t\t >> Begin fixture for Suite %s\n", cur_suite->pName);
+}
+
+static void end_suite(void) {
+  CU_Suite *cur_suite = CU_get_current_suite();
+  fprintf(stderr,"\n\t\t  < End fixture for Suite %s\n", cur_suite->pName);
+}
+
+/* a reusable fixture that is reset for each test suite that uses it */
+CU_Fixture custom_suite_fixture = {
+  "custom suite fixture",
+  CU_ScopeSuite,  // suite scoped fixtures are setup on first use, and reset at the end of the current suite
+  begin_suite,
+  end_suite,
+};
+```
+Using suites is easy, call `CU_UseFixture()` from the appropriate place.
+
+```
+CU_SUITE_SETUP() {
+  CU_UseFixture(&custom_suite_fixture);
+}
+
+static void test_baa(void) {
+    fprintf(stderr, "baa!\n");
+}
+
+CU_CI_AUTO_SUITE(my_suite,
+            CUNIT_CI_TEST(test_baa),
+            )
+
+
+```
+
 # Online Documentation
 
 You should be able to reach the latest doxygen documentation at http://cunity.gitlab.io/cunit 

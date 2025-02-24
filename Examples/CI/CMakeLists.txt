@@ -1,5 +1,18 @@
 project(CI-Examples C)
 
+add_library(fixtures
+        simple-fixtures.c
+        custom-fixtures.c
+)
+target_include_directories(fixtures
+        PUBLIC
+        ${CMAKE_CURRENT_LIST_DIR}
+)
+target_link_libraries(fixtures
+        PUBLIC
+        cunit
+)
+
 add_executable(cicd-pass-setupfuncs
         cicd-pass-setupfuncs.c
         )
@@ -22,6 +35,7 @@ add_executable(cicd-multi-suite
         )
 target_link_libraries(
         cicd-multi-suite
+        fixtures
         cunit
 )
 
@@ -67,10 +81,12 @@ add_executable(ci-split-suites
         ci-split-suite_green.c
         ci-split-suite_red.c
         ci-split-suite_blue.c
+        ci-split-suite_yellow.c
         ci-split-suites.c
         custom-fixtures.c
 )
 target_link_libraries(ci-split-suites
+        fixtures
         cunit
 )
 add_test(NAME
@@ -82,6 +98,7 @@ add_executable(ci-split-noauto
   ci-split-suite_orange.c
   ci-split-suite_yellow.c
   ci-split-noauto.c
+  simple-fixtures.c
   custom-fixtures.c
 )
 target_link_libraries(ci-split-noauto
