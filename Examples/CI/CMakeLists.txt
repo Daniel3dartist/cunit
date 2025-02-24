@@ -82,6 +82,7 @@ add_executable(ci-split-noauto
   ci-split-suite_orange.c
   ci-split-suite_yellow.c
   ci-split-noauto.c
+  custom-fixtures.c
 )
 target_link_libraries(ci-split-noauto
   cunit

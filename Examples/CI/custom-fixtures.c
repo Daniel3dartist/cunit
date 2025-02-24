@@ -4,6 +4,9 @@
 #include <stdio.h>
 #include "custom-fixtures.h"
 
+#include <stdlib.h>
+#include <time.h>
+
 static void setup_color() {
   printf("\n\t****Begin Green Session!\n");
 }
@@ -36,3 +39,28 @@ CU_Fixture custom_suite_fixture = {
     begin_suite,
     end_suite,
     };
+
+static void begin_complex_fixture(void) {
+    static char buffer[1024];
+    srand(time(NULL));
+    complex_custom_fixture.fixture_number = rand() % 100;
+    complex_custom_fixture.fixture_data = buffer;
+    snprintf(buffer, sizeof(buffer), "there are %d cats", rand() % 10);
+}
+
+static void end_complex_fixture(void) {
+
+}
+
+// a more complex example, this fixture stores and cleans up some
+// data used by tests
+ComplexCustomFixture complex_custom_fixture = {
+    0,
+    NULL,
+    {
+        "my complex fixture",
+        CU_ScopeSuite,
+        begin_complex_fixture,
+        end_complex_fixture,
+    }
+};
