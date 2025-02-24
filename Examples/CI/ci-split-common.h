@@ -4,6 +4,7 @@
 
 #include <stdio.h>
 #include "CUnit/CUnit.h"
+#include "custom-fixtures.h"
 
 #ifndef CUNIT_CI_SPLIT_COMMON_H
 #define CUNIT_CI_SPLIT_COMMON_H

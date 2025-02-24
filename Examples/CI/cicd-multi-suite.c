@@ -13,13 +13,19 @@
  */
 
 #include "CUnit/CUnitCI.h"
+#include "custom-fixtures.h"
 
 static void test_one(void) {
+    CU_UseFixture(&custom_session_color);
     CU_ASSERT_FATAL(1);
 }
 
 static void test_two(void) {
+    CU_UseFixture(&custom_suite_fixture);
     CU_ASSERT_FATAL(1);
+}
+
+static void test_three(void) {
 }
 
 
@@ -30,6 +36,7 @@ int main(int argc, char** argv) {
 
     CU_CI_DEFINE_SUITE("second suite", 0, 0, 0, 0);
     CUNIT_CI_TEST(test_two);
+    CUNIT_CI_TEST(test_three);
 
     return CU_CI_RUN_SUITES();
 }

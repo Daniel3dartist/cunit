@@ -519,6 +519,10 @@ CU_EXPORT void CU_SkipImplementation(CU_BOOL bValue,
 #define CU_SKIP_IF(value) \
   { CU_SkipImplementation((value), __LINE__, ("CU_SKIP_IF(" #value ")"), __FILE__, CU_FUNC); }
 
+/** Skip the current suite or test with a reson */
+#define CU_SKIP(reason) \
+  { CU_SkipImplementation(CU_TRUE, __LINE__, (#reason), __FILE__, CU_FUNC); }
+
 /**
  * Get the test suite runtime filter value
  */

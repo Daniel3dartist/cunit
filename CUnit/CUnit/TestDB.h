@@ -65,6 +65,8 @@
 
 #include "CUnit/CUnit.h"
 #include "CUnit/CUError.h"
+#include "CUnit/Simple.h"
+#include "CUnit/TestFixture.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -73,12 +75,6 @@ extern "C" {
 /*=================================================================
  *  Typedefs and Data Structures
  *=================================================================*/
-
-typedef int  (*CU_InitializeFunc)(void);  /**< Signature for suite initialization function. */
-typedef int  (*CU_CleanupFunc)(void);     /**< Signature for suite cleanup function. */
-typedef void (*CU_TestFunc)(void);        /**< Signature for a testing function in a test case. */
-typedef void (*CU_SetUpFunc)(void);       /**< Signature for a test SetUp function. */
-typedef void (*CU_TearDownFunc)(void);    /**< Signature for a test TearDown function. */
 
 /*-----------------------------------------------------------------
  * CU_Test, CU_pTest

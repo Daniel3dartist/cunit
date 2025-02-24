@@ -2,7 +2,10 @@
 #include "ci-split-common.h"
 
 CU_TEST_SETUP() { shared_setup_function(); }
-CU_SUITE_SETUP() { return shared_setup_suite(); }
+CU_SUITE_SETUP() {
+    CU_UseFixture(&custom_suite_fixture);
+    return shared_setup_suite();
+}
 
 
 static void test_green_foo(void) {

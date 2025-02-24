@@ -546,6 +546,9 @@ CU_ErrorCode CU_run_all_tests(void)
       pSuite = pSuite->pNext;
     }
 
+    /* all suites done */
+    CU_ResetFixtures(CU_ScopeSession);
+
     /* test run is complete - clear flag */
     f_bTestIsRunning = CU_FALSE;
     f_run_summary.ElapsedTime = ((double)clock() - (double)f_start_time)/(double)CLOCKS_PER_SEC;
@@ -1057,6 +1060,7 @@ static CU_ErrorCode run_single_suite(CU_pSuite pSuite, CU_pRunSummary pRunSummar
         }
       }
     }
+    CU_ResetFixtures(CU_ScopeSuite);
   }
 
   /* otherwise record inactive suite and failure if appropriate */
@@ -1161,6 +1165,7 @@ static CU_ErrorCode run_single_test(CU_pTest pTest, CU_pRunSummary pRunSummary)
           f_pCurSuite->fInTestClean = CU_FALSE;
         }
       }
+      CU_ResetFixtures(CU_ScopeFunction);
     }
     pTest->dEnded = CU_get_clock_sec();
     pRunSummary->nTestsRun++;

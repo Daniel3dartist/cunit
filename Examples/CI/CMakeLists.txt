@@ -18,6 +18,7 @@ target_link_libraries(
 
 add_executable(cicd-multi-suite
         cicd-multi-suite.c
+        custom-fixtures.c
         )
 target_link_libraries(
         cicd-multi-suite
@@ -67,6 +68,7 @@ add_executable(ci-split-suites
         ci-split-suite_red.c
         ci-split-suite_blue.c
         ci-split-suites.c
+        custom-fixtures.c
 )
 target_link_libraries(ci-split-suites
         cunit
