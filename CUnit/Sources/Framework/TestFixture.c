@@ -62,16 +62,26 @@ static void enter_fixture(CU_Fixture *fixture) {
       }
     break;
     case CU_ScopeSuite:
-      if (cur_suite && (cur_suite->fInSetUp || fixture->fActive == CU_FALSE)) {
-        call_setup = CU_TRUE;
+      if (cur_suite) {
+        if (cur_suite->fInTestSetup || cur_suite->fInSetUp) {
+          // calling from a test or suite setup func
+          if ( fixture->fActive == CU_FALSE) {
+            call_setup = CU_TRUE;
+          }
+        }
       }
       break;
 
     case CU_ScopeFunction:
     default:
-      if (cur_suite && cur_suite->fInTestSetup) {
-        call_setup = CU_TRUE;
+      // test scoped fixtures can be called in test setup, or tests
+      if (cur_suite && cur_suite->fInSetUp) {
+        // in suite setup, not allowed!
+        fprintf(stderr, "Fixture '%s' is test scoped and can only be called in "
+                        "tests or test setup functions\n", fixture->pName);
+        CU_FAIL_FATAL("test scoped fixture called from suite setup");
       }
+      call_setup = CU_TRUE;
       break;
   }
 
