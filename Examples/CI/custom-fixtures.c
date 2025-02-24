@@ -18,7 +18,7 @@ static void begin_complex_fixture(void) {
     // only seed the rng on the first ever use
     srand((unsigned int)(time(NULL) & 0xffff));
   }
-  complex_custom_fixture.fixture_number = 1 + (rand() % 100);
+  complex_custom_fixture.fixture_number = 1 + abs(rand() % 100);
   complex_custom_fixture.fixture_data = (char*)malloc(255); // free this later in the teardown
   snprintf(complex_custom_fixture.fixture_data, 255, "there are %d cats", rand() % 10);
   fprintf(stderr, "\n\t\t >> Begin Complex fixture (number=%d)\n", complex_custom_fixture.fixture_number);
