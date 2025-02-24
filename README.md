@@ -74,7 +74,7 @@ an `add_subdirectory()` call.
 git submodule add ... cunit
 ```
 Then use.
-```
+```cmake
 add_subdirectory(cunit/CUnit)
 
 ...
@@ -90,7 +90,7 @@ You want to write a modern CUnit test compatible with common CI/CD workflows?
 Here is the absolute simplest test program you can write.
 
 
-```
+```c
 #include "CUnit/CUnitCI.h"
 
 /* Test that one equals one */
@@ -129,7 +129,7 @@ A CUnit program written in this way will exit with a status value of zero if all
 If you want to make use of setup and teardown functions (per suite or per test setup/cleanup) you can use the
 SETUP and TEARDOWN macros:-
 
-```
+```c
 #include "CUnit/CUnitCI.h"
 
 char *buf = NULL;
@@ -180,7 +180,7 @@ CUnit 3.5 introduces "fixtures" in a similar way to pytest. You may have session
 
 You can define fixtures in library files and re-use them in many suites. 
 
-```
+```c
 #include <stdio.h>
 #include "CUnit/CUnit.h"
 
@@ -204,7 +204,7 @@ CU_Fixture custom_suite_fixture = {
 ```
 Using suites is easy, call `CU_UseFixture()` from the appropriate place.
 
-```
+```c
 CU_SUITE_SETUP() {
   CU_UseFixture(&custom_suite_fixture);
 }
