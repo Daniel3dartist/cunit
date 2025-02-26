@@ -19,9 +19,12 @@
  *  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-/*
- *  Contains Interface to define and use test fixtures
+/** @file
+ *  Contains Interface to define and use test fixtures.
  */
+/** @addtogroup Framework
+ @{
+*/
 
 #include "CUnit/TestFixture.h"
 #include "CUnit/CUnit.h"

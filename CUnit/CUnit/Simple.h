@@ -1,6 +1,11 @@
-/*
- * Simple Informative/Automated Test interface
+
+/** @file
+ * Funciton pointer prototypes.
  */
+/** @addtogroup Framework
+ * @{
+ */
+
 
 #ifndef CU_SIMPLE_H
 #define CU_SIMPLE_H

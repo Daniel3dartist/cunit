@@ -19,8 +19,14 @@
  *  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-/*
- *  Contains Interface to define and use test fixtures
+
+/** @file
+ *  Test Fixture support interface.
+ *  
+ *  Typedefs and fixture use functions.
+ */
+/** @addtogroup Framework
+ * @{
  */
 
 #ifndef CUNIT_TESTFIXTURE_H
