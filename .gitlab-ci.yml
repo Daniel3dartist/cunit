@@ -84,7 +84,7 @@ alpine:
   image: alpine:3.14
   before_script:
     - apk update
-    - apk add cmake gcc make libc-dev python3 py3-pip
+    - apk add cmake gcc make libc-dev python3 py3-pip py3-markupsafe
     - pip3 install junit2html
 
 
