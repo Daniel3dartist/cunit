@@ -252,7 +252,7 @@ size_t CU_number_width(int number)
 	return (strlen(buf));
 }
 
-#ifdef WIN32
+#ifdef _WIN32
 static char _exename_buf[_MAX_PATH];
 #endif
 
@@ -263,7 +263,7 @@ const char* CU_get_basename(const char* path)
   assert(path && "expected a nul terminated path string");
   path_len = strlen(path);
 
-#ifdef WIN32
+#ifdef _WIN32
   (void) i;
   (void) path_len;
   /* use _splitpath to strip the file extension */
