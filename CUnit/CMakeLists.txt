@@ -15,7 +15,7 @@ endif()
 
 
 
-cmake_minimum_required (VERSION 3.5)
+cmake_minimum_required (VERSION 3.12)
 
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
   # repeat here so consumers get more warnings

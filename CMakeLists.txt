@@ -1,6 +1,6 @@
 # Static file is generated/linked against for this project
 #   Fixes issues with toolchains which only support static linking
-cmake_minimum_required (VERSION 3.5)
+cmake_minimum_required (VERSION 3.12)
 set(CMAKE_TRY_COMPILE_TARGET_TYPE "STATIC_LIBRARY")
 project(CUnit C)
 
