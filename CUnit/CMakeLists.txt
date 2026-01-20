@@ -2,7 +2,7 @@ project(CUnit C)
 
 set(CUNIT_VERSION_MAJOR 3)
 set(CUNIT_VERSION_MINOR 5)
-set(CUNIT_VERSION_PATCH 3)
+set(CUNIT_VERSION_PATCH 4)
 set(CUNIT_VERSION "${CUNIT_VERSION_MAJOR}.${CUNIT_VERSION_MINOR}.${CUNIT_VERSION_PATCH}")
 set(CUNIT_RELEASE cunity)
 
@@ -20,13 +20,6 @@ cmake_minimum_required (VERSION 3.5)
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
   # repeat here so consumers get more warnings
   set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Werror -Werror=strict-prototypes")
-endif()
-
-
-if (MSVC)
-  # force assert() to work on release mode windows
-  set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} /UNDEBUG")
-  message(STATUS "CMAKE_C_FLAGS_RELEASE=${CMAKE_C_FLAGS_RELEASE}")
 endif()
 
 FILE(GLOB headerfiles *.h)
@@ -77,6 +70,7 @@ target_include_directories(cunit
   PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}>
     $<INSTALL_INTERFACE:include>)
+target_compile_options(cunit PRIVATE "-UNDEBUG")
 
 if(NOT CUNIT_DISABLE_TESTS)
   # for internal test program
@@ -101,6 +95,7 @@ if(NOT CUNIT_DISABLE_TESTS)
       CUNIT_BUILD_TESTS
       MEMTRACE
       CUNIT_DO_NOT_DEFINE_UNLESS_BUILDING_TESTS)
+  target_compile_options(cunit_test PRIVATE "-UNDEBUG")
 endif()
 
 if(CUNIT_CMAKE_INSTALL STREQUAL yes)
