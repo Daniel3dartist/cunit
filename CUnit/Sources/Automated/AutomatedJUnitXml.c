@@ -48,7 +48,7 @@ typedef struct {
 } cu_dstr;
 
 /* make a dstr */
-static void _dstr_init(cu_dstr *dst) {
+static void cu_dstr_init(cu_dstr *dst) {
   assert(dst);
   memset(dst, 0, sizeof(*dst));
   dst->buf = (char*) malloc(_DEFAULT_REPORT_SIZE);
@@ -59,10 +59,10 @@ static void _dstr_init(cu_dstr *dst) {
 }
 
 /* make sure there is enough space left to add count bytes */
-static void _dstr_ensure(cu_dstr *dst, size_t count) {
+static void cu_dstr_ensure(cu_dstr *dst, size_t count) {
   size_t newsize = 0;
   if (!dst->buf) {
-    _dstr_init(dst);
+    cu_dstr_init(dst);
   }
   count++;
   if (dst->end + count >= dst->size) {
@@ -77,9 +77,9 @@ static void _dstr_ensure(cu_dstr *dst, size_t count) {
 }
 
 /* append str to dst */
-static void _dstr_snputs(cu_dstr *dst, const char* str, size_t count) {
+static void cu_dstr_snputs(cu_dstr *dst, const char* str, size_t count) {
   unsigned i;
-  _dstr_ensure(dst, count);
+  cu_dstr_ensure(dst, count);
 
   for (i = 0; i < count; i++) {
     dst->buf[dst->end++] = str[i];
@@ -87,29 +87,29 @@ static void _dstr_snputs(cu_dstr *dst, const char* str, size_t count) {
   dst->buf[dst->end] = 0;
 }
 
-static void _dstr_puts(cu_dstr *dst, char *str) {
+static void cu_dstr_puts(cu_dstr *dst, const char *str) {
   size_t len = strlen(str);
   if (len) {
-    _dstr_snputs(dst, str, len);
+    cu_dstr_snputs(dst, str, len);
   }
 }
 
-static void _dstr_reset(cu_dstr *dst) {
+static void cu_dstr_reset(cu_dstr *dst) {
   assert(dst);
   free(dst->buf);
   memset(dst, 0, sizeof(*dst));
 }
 
-static char* _dstr_release(cu_dstr *dst) {
+static char* cu_dstr_release(cu_dstr *dst) {
   char *retval;
   assert(dst);
   retval = dst->buf;
   dst->buf = NULL;
-  _dstr_reset(dst);
+  cu_dstr_reset(dst);
   return retval;
 }
 
-static int _dstr_putf(cu_dstr *dst, const char* format, ...) {
+static int cu_dstr_putf(cu_dstr *dst, const char* format, ...) {
   va_list args;
   va_list args_copy;
 #if !(defined(_WIN32) || defined(__CYGWIN__))
@@ -126,7 +126,7 @@ static int _dstr_putf(cu_dstr *dst, const char* format, ...) {
   need = vsnprintf(tmp_buf, 2, format, args);
 #endif
 
-  _dstr_ensure(dst, need + 1);
+  cu_dstr_ensure(dst, need + 1);
   rv = vsnprintf(dst->buf + dst->end, dst->size - dst->end, format, args_copy);
   dst->end = dst->end + need;
   va_end(args);
@@ -134,7 +134,7 @@ static int _dstr_putf(cu_dstr *dst, const char* format, ...) {
 }
 
 
-static char* _escape_string(const char* instr) {
+static char* cu_escape_string(const char* instr) {
   size_t len = CU_translated_strlen(instr) + 1;
   char *sztmp = (char *)malloc(len);
   assert (sztmp);
@@ -178,9 +178,9 @@ static int count_all_init_funcs(CU_pTestRegistry pTestRegistry) {
 }
 
 static void format_testcase(cu_dstr *dst, const char *esc_name, CU_pSuite suite, CU_pTest test) {
-  char *esc_test_name = _escape_string(test->pName);
+  char *esc_test_name = cu_escape_string(test->pName);
   CU_pFailureRecord failure = NULL;
-  _dstr_putf(dst,
+  cu_dstr_putf(dst,
              "    <testcase classname=\"%s.%s\" name=\"%s\" time=\"%f\">\n",
              CU_automated_package_name_get(),
              esc_name,
@@ -192,9 +192,9 @@ static void format_testcase(cu_dstr *dst, const char *esc_name, CU_pSuite suite,
     char *skipreason = NULL;
     if (suite->fSkipped) {
       if (suite->pSkipReason)
-        skipreason = _escape_string(suite->pSkipReason);
-      _dstr_puts(dst, "      <skipped reason=\"suite skipped\">");
-      _dstr_putf(dst,
+        skipreason = cu_escape_string(suite->pSkipReason);
+      cu_dstr_puts(dst, "      <skipped reason=\"suite skipped\">");
+      cu_dstr_putf(dst,
                  "Function: %s\n"
                  "File: %s\n"
                  "Line: %u\n",
@@ -204,9 +204,9 @@ static void format_testcase(cu_dstr *dst, const char *esc_name, CU_pSuite suite,
       );
     } else {
       if (test->pSkipReason)
-        skipreason = _escape_string(test->pSkipReason);
-      _dstr_puts(dst, "      <skipped reason=\"test skipped\">");
-      _dstr_putf(dst,
+        skipreason = cu_escape_string(test->pSkipReason);
+      cu_dstr_puts(dst, "      <skipped reason=\"test skipped\">");
+      cu_dstr_putf(dst,
                  "Function: %s\n"
                  "File: %s\n"
                  "Line: %u\n",
@@ -216,26 +216,26 @@ static void format_testcase(cu_dstr *dst, const char *esc_name, CU_pSuite suite,
       );
     }
     if (skipreason)
-      _dstr_puts(dst, skipreason);
+      cu_dstr_puts(dst, skipreason);
     free(skipreason);
-    _dstr_puts(dst, "      </skipped>\n");
+    cu_dstr_puts(dst, "      </skipped>\n");
   }
 
   while ((failure = CU_iterate_test_failures(test, failure))) {
     /* add each failure */
     cu_dstr failure_msg = {0};
     char *tmp_failure = NULL;
-    _dstr_init(&failure_msg);
+    cu_dstr_init(&failure_msg);
     assert(failure);
     switch (failure->type) {
       case CUF_SuiteCleanupFailed:
-        _dstr_putf(&failure_msg, "%s Suite-wide cleanup failed", suite->pName);
+        cu_dstr_putf(&failure_msg, "%s Suite-wide cleanup failed", suite->pName);
         break;
       case CUF_SuiteInitFailed:
-        _dstr_putf(&failure_msg, "%s Suite-wide setup failed", suite->pName);
+        cu_dstr_putf(&failure_msg, "%s Suite-wide setup failed", suite->pName);
         break;
       case CUF_AssertFailed:
-        _dstr_putf(&failure_msg,
+        cu_dstr_putf(&failure_msg,
                    "Function: %s\n"
                    "File: %s\n"
                    "Line: %u\n"
@@ -250,13 +250,13 @@ static void format_testcase(cu_dstr *dst, const char *esc_name, CU_pSuite suite,
       default:
         break;
     }
-    tmp_failure = _escape_string(failure_msg.buf);
-    _dstr_putf(dst, "      <failure>%s</failure>\n", tmp_failure);
+    tmp_failure = cu_escape_string(failure_msg.buf);
+    cu_dstr_putf(dst, "      <failure>%s</failure>\n", tmp_failure);
     free(tmp_failure);
-    _dstr_reset(&failure_msg);
+    cu_dstr_reset(&failure_msg);
   }
 
-  _dstr_puts(dst, "    </testcase>\n");
+  cu_dstr_puts(dst, "    </testcase>\n");
   free(esc_test_name);
 
 }
@@ -269,14 +269,14 @@ CU_EXPORT void CU_automated_render_junit(char** outstr, const char* filename) {
   CU_pSuite suite = registry->pSuite;
   if (summary) {
     cu_dstr dst = {0};
-    char *esc_name = _escape_string(filename);
+    char *esc_name = cu_escape_string(filename);
     int all_errors = count_all_init_errors(registry);
     int all_failures = all_errors + CU_count_all_failures(registry);
     int all_tests = CU_count_all_tests(registry) + count_all_init_funcs(registry);
 
-    _dstr_init(&dst);
-    _dstr_puts(&dst, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
-    _dstr_putf(&dst,
+    cu_dstr_init(&dst);
+    cu_dstr_puts(&dst, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
+    cu_dstr_putf(&dst,
             "<testsuites errors=\"%d\" failures=\"%d\" tests=\"%d\" name=\"%s\" time=\"%f\">\n",
             all_errors,
             all_failures,
@@ -293,8 +293,8 @@ CU_EXPORT void CU_automated_render_junit(char** outstr, const char* filename) {
         int errors = count_suite_init_errors(suite);
         int test_count = CU_count_suite_tests(suite) + count_suite_init_funcs(suite);
         int test_failures = errors + CU_count_suite_failures(suite);
-        esc_name = _escape_string(suite->pName);
-        _dstr_putf(&dst,
+        esc_name = cu_escape_string(suite->pName);
+        cu_dstr_putf(&dst,
                    "  <testsuite errors=\"%d\" failures=\"%d\" tests=\"%d\" name=\"%s\" time=\"%f\">\n",
                    errors,
                    test_failures,
@@ -317,14 +317,14 @@ CU_EXPORT void CU_automated_render_junit(char** outstr, const char* filename) {
         /* record suite cleanup */
         if (suite->pCleanupFuncTest) format_testcase(&dst, esc_name, suite, suite->pCleanupFuncTest);
 
-        _dstr_puts(&dst, "  </testsuite>\n");
+        cu_dstr_puts(&dst, "  </testsuite>\n");
         free(esc_name);
       }
       suite = suite->pNext;
     }
 
-    _dstr_puts(&dst, "</testsuites>\n");
-    *outstr = _dstr_release(&dst);
+    cu_dstr_puts(&dst, "</testsuites>\n");
+    *outstr = cu_dstr_release(&dst);
   }
 }
 
