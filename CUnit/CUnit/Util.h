@@ -222,19 +222,20 @@ void CU_dstr_ensure(CU_dstr *dst, size_t count);
  * @param count
  */
 void CU_dstr_snputs(CU_dstr *dst, const char* str, size_t count);
+
 /**
  * Append str to dst
  * @param dst
  * @param str
  */
-
 void CU_dstr_puts(CU_dstr *dst, const char *str);
+
 /**
- * Set the size of dst to zero, does not free memory
+ * Frees the internal dstr buffer and sets the string to zero length.
  * @param dst
  */
-
 void CU_dstr_reset(CU_dstr *dst);
+
 /**
  * Get the string buffer in dst and take over the ownership of it, frees the dstr structure but not buf
  * @param dst
