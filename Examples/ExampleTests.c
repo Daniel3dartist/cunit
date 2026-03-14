@@ -25,6 +25,8 @@
 #include "CUnit/CUnit.h"
 #include "ExampleTests.h"
 
+#include "CUnit/Util.h"
+
 /* WARNING - MAINTENANCE NIGHTMARE AHEAD
  *
  * If you change any of the tests & suites below, you also need
@@ -339,8 +341,8 @@ static CU_SuiteInfo suites[] = {
 
 void AddTests(void)
 {
-  assert(NULL != CU_get_registry());
-  assert(!CU_is_test_running());
+  CU_always_assert(NULL != CU_get_registry());
+  CU_always_assert(!CU_is_test_running());
 
 	/* Register suites. */
 	if (CU_register_suites(suites) != CUE_SUCCESS) {
