@@ -11,6 +11,7 @@
 #include <stdlib.h>
 
 #include "CUnit/MessageHandlers.h"
+#include "CUnit/Util.h"
 
 #define MAX_HANDLERS 128
 
@@ -36,7 +37,7 @@ static CCU_MessageHandler* alloc_MessageHandler(void) {
             break;
         }
     }
-    assert(new && "CUnit: Exceeded max active message handlers!");
+    CU_always_assert(new && "CUnit: Exceeded max active message handlers!");
     memset(new, 0, sizeof(*new));
     return new;
 }

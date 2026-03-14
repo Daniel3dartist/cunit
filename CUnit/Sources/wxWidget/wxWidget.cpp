@@ -290,7 +290,7 @@ static bool isTest(wxTreeCtrl *tree, wxTreeItemId &item)
 // Format a suite tree item
 static void FormatTreeItem_Suite(wxTreeCtrl *tree, wxTreeItemId &item, bool isActive)
 {
-  assert(true == isSuite(tree, item));
+  CU_always_assert(true == isSuite(tree, item));
   if (true == isActive) {
     tree->SetItemTextColour(item, wxColour("BLACK"));
     tree->SetItemImage(item, 
@@ -343,7 +343,7 @@ struct TreeItemFunctorBase
 //* Apply a functor to each suite in a wxTreeCtrl
 static void ForEachSuite(wxTreeCtrl *tree, TreeItemFunctorBase &functor)
 {
-  assert(NULL != tree);
+  CU_always_assert(NULL != tree);
 
   wxTreeItemId item = tree->GetRootItem();
   wxTreeItemIdValue cookie;
@@ -359,7 +359,7 @@ static void ForEachTestInSuite(wxTreeCtrl *tree,
                                wxTreeItemId &suite_item,
                                TreeItemFunctorBase &test_functor)
 {
-  assert(NULL != tree);
+  CU_always_assert(NULL != tree);
   if (true == isSuite(tree, suite_item)) {
     wxTreeItemIdValue cookie;
     wxTreeItemId test_item = tree->GetFirstChild(suite_item, cookie);
@@ -375,7 +375,7 @@ static void ForEachSuiteAndTest(wxTreeCtrl *tree,
                                 TreeItemFunctorBase &suite_functor,
                                 TreeItemFunctorBase &test_functor)
 {
-  assert(NULL != tree);
+  CU_always_assert(NULL != tree);
 
   wxTreeItemId suite_item = tree->GetRootItem();  // note - not a suite yet, but will be
   wxTreeItemIdValue cookie;
@@ -396,7 +396,7 @@ struct TreeItemFunctor_Expand : public TreeItemFunctorBase
 {
   virtual bool func(wxTreeCtrl *tree, wxTreeItemId &item)
   { 
-    assert(NULL != tree);
+    CU_always_assert(NULL != tree);
     tree->Expand(item);
     return true;
   }
@@ -408,7 +408,7 @@ struct TreeItemFunctor_Collapse : public TreeItemFunctorBase
 {
   virtual bool func(wxTreeCtrl *tree, wxTreeItemId &item)
   { 
-    assert(NULL != tree);
+    CU_always_assert(NULL != tree);
     tree->Collapse(item);
     return true;
   }
@@ -568,7 +568,7 @@ struct TreeItemFunctor_ColorizeItemBackground : public TreeItemFunctorBase
   virtual bool func(wxTreeCtrl *tree, wxTreeItemId &item)
   { 
     TreeCUnitRunData *data = dynamic_cast<TreeCUnitRunData*>(tree->GetItemData(item));
-    assert(NULL != data);
+    CU_always_assert(NULL != data);
     tree->SetItemBackgroundColour(item, wxColour((data->nFailures > 0) ? "RED" : "GREEN"));
     return true;
   }
@@ -843,7 +843,7 @@ void TopFrame::WriteFailureRecords(wxTextCtrl *textctrl,
 {
   static long failure_number = 0;
   
-  assert(NULL != textctrl);
+  CU_always_assert(NULL != textctrl);
   
   if (true == reset) {
     textctrl->Clear();
@@ -1180,7 +1180,7 @@ TopFrame::TopFrame(const wxString& title, const wxPoint& pos, const wxSize& size
   if (CU_TRUE == create_tests()) {
 
     CU_pTestRegistry pRegistry = CU_get_registry();
-    assert(NULL != pRegistry);
+    CU_always_assert(NULL != pRegistry);
     
     wxTreeItemId root_item = m_treectrl->AddRoot(_("Test Registry"));
     CU_pSuite pSuite = pRegistry->pSuite;
@@ -1514,7 +1514,7 @@ void TopFrame::SuiteStartMessageHandler(const CU_pSuite pSuite)
 {
   CU_UNREFERENCED_PARAMETER(pSuite);
 
-  assert(NULL != m_ActiveTopFrame);
+  CU_always_assert(NULL != m_ActiveTopFrame);
   m_ActiveTopFrame->m_RunSummary_suite = *(CU_get_run_summary());
 }
 
@@ -1523,7 +1523,7 @@ void TopFrame::TestStartMessageHandler(const CU_pTest pTest, const CU_pSuite pSu
   CU_UNREFERENCED_PARAMETER(pTest);
   CU_UNREFERENCED_PARAMETER(pSuite);
 
-  assert(NULL != m_ActiveTopFrame);
+  CU_always_assert(NULL != m_ActiveTopFrame);
   m_ActiveTopFrame->m_RunSummary_test = *(CU_get_run_summary());
 }
 
@@ -1531,7 +1531,7 @@ void TopFrame::TestCompleteMessageHandler(const CU_pTest pTest,
                                            const CU_pSuite pSuite,
                                            const CU_pFailureRecord pFailure)
 {
-  assert(NULL != m_ActiveTopFrame);
+  CU_always_assert(NULL != m_ActiveTopFrame);
 
   wxTreeItemId test_item = m_ActiveTopFrame->FindTest(pSuite, pTest);
   

@@ -59,6 +59,7 @@
 #include "CUnit/CUnit.h"
 #include "CUnit/MyMem.h"
 #include "CUnit/CUnit_intl.h"
+#include "CUnit/Util.h"
 
 #ifdef MEMTRACE
 
@@ -127,7 +128,7 @@ static PMEMORY_NODE create_memory_node(void* pLocation)
   if (NULL == pMemoryNode) {
 
     pMemoryNode = (PMEMORY_NODE)malloc(sizeof(MEMORY_NODE));
-    assert(NULL != pMemoryNode);
+    CU_always_assert(NULL != pMemoryNode);
 
     pMemoryNode->pLocation = pLocation;
     pMemoryNode->EventCount = 0;
@@ -165,7 +166,7 @@ static PMEMORY_EVENT add_memory_event(PMEMORY_NODE pMemoryNode,
 
   /* create and set up the new event */
   pMemoryEvent = (PMEMORY_EVENT)malloc(sizeof(MEMORY_EVENT));
-  assert(NULL != pMemoryEvent);
+  CU_always_assert(NULL != pMemoryEvent);
 
   pMemoryEvent->Size = size;
   pMemoryEvent->AllocLine = alloc_line;
@@ -227,8 +228,8 @@ static void deallocate_memory(void* pLocation,
   PMEMORY_NODE  pMemoryNode = NULL;
   PMEMORY_EVENT pTempEvent = NULL;
 
-  assert(0 != uiDeletionLine);
-  assert(NULL != szDeletionFileName);
+  CU_always_assert(0 != uiDeletionLine);
+  CU_always_assert(NULL != szDeletionFileName);
 
   /* attempt to locate an existing record for this pLocation */
   pMemoryNode = find_memory_node(pLocation);
@@ -240,7 +241,7 @@ static void deallocate_memory(void* pLocation,
   }
   else {
     /* there should always be at least 1 event for an existing memory node */
-    assert(NULL != pMemoryNode->pFirstEvent);
+    CU_always_assert(NULL != pMemoryNode->pFirstEvent);
 
     /* locate last memory event for this pLocation */
     pTempEvent = pMemoryNode->pFirstEvent;

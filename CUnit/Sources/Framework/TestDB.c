@@ -100,7 +100,7 @@ CU_ErrorCode CU_initialize_registry(void)
 {
   CU_ErrorCode result;
 
-  assert(CU_FALSE == CU_is_test_running());
+  CU_always_assert(CU_FALSE == CU_is_test_running());
 
   CU_set_error(result = CUE_SUCCESS);
 
@@ -125,7 +125,7 @@ CU_BOOL CU_registry_initialized(void)
 /*------------------------------------------------------------------------*/
 void CU_cleanup_registry(void)
 {
-  assert(CU_FALSE == CU_is_test_running());
+  CU_always_assert(CU_FALSE == CU_is_test_running());
 
   CU_set_error(CUE_SUCCESS);
   CU_destroy_existing_registry(&f_pTestRegistry);  /* supposed to handle NULL ok */
@@ -144,23 +144,11 @@ CU_pTestRegistry CU_set_registry(CU_pTestRegistry pRegistry)
 {
   CU_pTestRegistry pOldRegistry = f_pTestRegistry;
 
-  assert(CU_FALSE == CU_is_test_running());
+  CU_always_assert(CU_FALSE == CU_is_test_running());
 
   CU_set_error(CUE_SUCCESS);
   f_pTestRegistry = pRegistry;
   return pOldRegistry;
-}
-
-/* test that assert has not been compiled out */
-static void _test_assert_enabled(void) {
-	int i = 0;
-	assert(++i);
-	if (i == 0) {
-		fprintf(stderr, "CUnit built wrongly:\n");
-		fprintf(stderr, "This build of CUnit has been built without a working assert() macro\n");
-		fprintf(stderr, "If this is windows, try building with /UNDEBUG\n");
-		exit(1);
-	}
 }
 
 /*------------------------------------------------------------------------*/
@@ -169,9 +157,7 @@ CU_pSuite CU_add_suite_with_setup_and_teardown(const char* strName, CU_Initializ
   CU_pSuite pRetValue = NULL;
   CU_ErrorCode error = CUE_SUCCESS;
 
-  _test_assert_enabled();
-
-  assert(CU_FALSE == CU_is_test_running());
+  CU_always_assert(CU_FALSE == CU_is_test_running());
 
   if (NULL == f_pTestRegistry) {
     error = CUE_NOREGISTRY;
@@ -381,7 +367,7 @@ CU_pTest CU_add_test(CU_pSuite pSuite, const char* strName, CU_TestFunc pTestFun
   CU_pTest pRetValue = NULL;
   CU_ErrorCode error = CUE_SUCCESS;
 
-  assert(CU_FALSE == CU_is_test_running());
+  CU_always_assert(CU_FALSE == CU_is_test_running());
 
   if (NULL == f_pTestRegistry) {
     error = CUE_NOREGISTRY;
@@ -680,7 +666,7 @@ static void cleanup_test_registry(CU_pTestRegistry pRegistry)
   CU_pSuite pCurSuite = NULL;
   CU_pSuite pNextSuite = NULL;
 
-  assert(NULL != pRegistry);
+  CU_always_assert(NULL != pRegistry);
 
   pCurSuite = pRegistry->pSuite;
   while (NULL != pCurSuite) {
@@ -715,7 +701,7 @@ static CU_pSuite create_suite(const char* strName, CU_InitializeFunc pInit, CU_C
 {
   CU_pSuite pRetValue = (CU_pSuite)CU_MALLOC(sizeof(CU_Suite));
 
-  assert(NULL != strName);
+  CU_always_assert(NULL != strName);
 
   if (NULL != pRetValue) {
     memset(pRetValue, 0, sizeof(*pRetValue));
@@ -757,7 +743,7 @@ static void cleanup_suite(CU_pSuite pSuite)
   CU_pTest pCurTest = NULL;
   CU_pTest pNextTest = NULL;
 
-  assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite);
 
   pCurTest = pSuite->pTest;
   if (pSuite->pInitializeFuncTest) {
@@ -801,12 +787,12 @@ static void insert_suite(CU_pTestRegistry pRegistry, CU_pSuite pSuite)
 {
   CU_pSuite pCurSuite = NULL;
 
-  assert(NULL != pRegistry);
-  assert(NULL != pSuite);
+  CU_always_assert(NULL != pRegistry);
+  CU_always_assert(NULL != pSuite);
 
   pCurSuite = pRegistry->pSuite;
 
-  assert(pCurSuite != pSuite);
+  CU_always_assert(pCurSuite != pSuite);
 
   pSuite->pNext = NULL;
   pRegistry->uiNumberOfSuites++;
@@ -820,7 +806,7 @@ static void insert_suite(CU_pTestRegistry pRegistry, CU_pSuite pSuite)
   else {
     while (NULL != pCurSuite->pNext) {
       pCurSuite = pCurSuite->pNext;
-      assert(pCurSuite != pSuite);
+      CU_always_assert(pCurSuite != pSuite);
     }
 
     pCurSuite->pNext = pSuite;
@@ -883,7 +869,7 @@ void CU_sort_suites(CU_pTestRegistry pRegistry) {
 static CU_pTest create_test(const char* strName, CU_TestFunc pTestFunc)
 {
   CU_pTest pRetValue = (CU_pTest)CU_MALLOC(sizeof(CU_Test));
-  assert(NULL != strName);
+  CU_always_assert(NULL != strName);
 
   if (NULL != pRetValue) {
     memset(pRetValue, 0, sizeof(*pRetValue));
@@ -933,7 +919,7 @@ static CU_pTest create_suite_test(const char* strName, CU_BOOL suite_setup) {
  */
 static void cleanup_test(CU_pTest pTest)
 {
-  assert(NULL != pTest);
+  CU_always_assert(NULL != pTest);
 
   if (NULL != pTest->pName) {
     CU_FREE(pTest->pName);
@@ -960,14 +946,14 @@ static void insert_test(CU_pSuite pSuite, CU_pTest pTest)
 {
   CU_pTest pCurTest = NULL;
 
-  assert(NULL != pSuite);
-  assert(NULL != pTest);
-  assert(NULL == pTest->pNext);
-  assert(NULL == pTest->pPrev);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pTest);
+  CU_always_assert(NULL == pTest->pNext);
+  CU_always_assert(NULL == pTest->pPrev);
 
   pCurTest = pSuite->pTest;
 
-  assert(pCurTest != pTest);
+  CU_always_assert(pCurTest != pTest);
 
   pSuite->uiNumberOfTests++;
   /* if this is the 1st suite to be added... */
@@ -978,7 +964,7 @@ static void insert_test(CU_pSuite pSuite, CU_pTest pTest)
   else {
     while (NULL != pCurTest->pNext) {
       pCurTest = pCurTest->pNext;
-      assert(pCurTest != pTest);
+      CU_always_assert(pCurTest != pTest);
     }
 
     pCurTest->pNext = pTest;
@@ -999,8 +985,8 @@ static CU_BOOL suite_exists(CU_pTestRegistry pRegistry, const char* szSuiteName)
 {
   CU_pSuite pSuite = NULL;
 
-  assert(NULL != pRegistry);
-  assert(NULL != szSuiteName);
+  CU_always_assert(NULL != pRegistry);
+  CU_always_assert(NULL != szSuiteName);
 
   pSuite = pRegistry->pSuite;
   while (NULL != pSuite) {
@@ -1026,8 +1012,8 @@ static CU_BOOL test_exists(CU_pSuite pSuite, const char* szTestName)
 {
   CU_pTest pTest = NULL;
 
-  assert(NULL != pSuite);
-  assert(NULL != szTestName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != szTestName);
 
   pTest = pSuite->pTest;
   while (NULL != pTest) {
@@ -1058,7 +1044,7 @@ CU_pTestRegistry CU_create_new_registry(void)
 /*------------------------------------------------------------------------*/
 void CU_destroy_existing_registry(CU_pTestRegistry* ppRegistry)
 {
-  assert(NULL != ppRegistry);
+  CU_always_assert(NULL != ppRegistry);
 
   /* Note - CU_cleanup_registry counts on being able to pass NULL */
 
@@ -1075,8 +1061,8 @@ CU_pSuite CU_get_suite_by_name(const char* szSuiteName, CU_pTestRegistry pRegist
   CU_pSuite pSuite = NULL;
   CU_pSuite pCur = NULL;
 
-  assert(NULL != pRegistry);
-  assert(NULL != szSuiteName);
+  CU_always_assert(NULL != pRegistry);
+  CU_always_assert(NULL != szSuiteName);
 
   pCur = pRegistry->pSuite;
   while (NULL != pCur)  {
@@ -1096,7 +1082,7 @@ CU_pSuite CU_get_suite_by_index(unsigned int index, CU_pTestRegistry pRegistry)
   CU_pSuite result = NULL;
   unsigned int i;
 
-  assert(NULL != pRegistry);
+  CU_always_assert(NULL != pRegistry);
 
   if ((index > 0) && (index <= f_pTestRegistry->uiNumberOfSuites)) {
     result = f_pTestRegistry->pSuite;
@@ -1114,8 +1100,8 @@ CU_pTest CU_get_test_by_name(const char* szTestName, CU_pSuite pSuite)
   CU_pTest pTest = NULL;
   CU_pTest pCur = NULL;
 
-  assert(NULL != pSuite);
-  assert(NULL != szTestName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != szTestName);
 
   pCur = pSuite->pTest;
   while (NULL != pCur) {
@@ -1134,7 +1120,7 @@ CU_pTest CU_get_test_by_index(unsigned int index, CU_pSuite pSuite)
 {
   CU_pTest t;
   unsigned int i = 1;
-  assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite);
   t = pSuite->pTest;
   while(t) {
     if (i++ == index) return t;

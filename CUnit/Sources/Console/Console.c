@@ -186,7 +186,7 @@ static void console_registry_level_run(CU_pTestRegistry pRegistry)
 
     else if (chChoice == _("S")[0]) {
       if (CUE_SUCCESS == select_suite(pRegistry, &pSuite)) {
-        assert(NULL != pSuite->pName);
+        CU_always_assert(NULL != pSuite->pName);
         fprintf(stdout, _("Suite '%s' selected."), pSuite->pName);
         fprintf(stdout, "\n");
         if (CU_STATUS_STOP == console_suite_level_run(pSuite)) {
@@ -246,8 +246,8 @@ static CU_STATUS console_suite_level_run(CU_pSuite pSuite)
   CU_pTest pTest = NULL;
   CU_STATUS eStatus = CU_STATUS_CONTINUE;
 
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   while (CU_STATUS_CONTINUE == eStatus) {
 
@@ -417,8 +417,8 @@ static CU_ErrorCode select_test(CU_pSuite pSuite, CU_pTest* ppTest)
 {
   char buffer[100];
 
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
   *ppTest = NULL;
 
   if (0 == pSuite->uiNumberOfTests) {
@@ -492,13 +492,13 @@ static void list_suites(CU_pTestRegistry pRegistry)
     pRegistry = CU_get_registry();
   }
 
-  assert(NULL != pRegistry);
+  CU_always_assert(NULL != pRegistry);
   if (0 == pRegistry->uiNumberOfSuites) {
     fprintf(stdout, "\n%s\n", _("No suites are registered."));
     return;
   }
 
-  assert(NULL != pRegistry->pSuite);
+  CU_always_assert(NULL != pRegistry->pSuite);
 
   /* only number of suite can change between calls */
   width[0] = (int) CU_number_width(pRegistry->uiNumberOfSuites) + 1;
@@ -520,7 +520,7 @@ static void list_suites(CU_pTestRegistry pRegistry)
                   width[5], _("Active?"));
 
   for (i = 1, pCurSuite = pRegistry->pSuite; (NULL != pCurSuite); pCurSuite = pCurSuite->pNext, ++i) {
-    assert(NULL != pCurSuite->pName);
+    CU_always_assert(NULL != pCurSuite->pName);
     fprintf(stdout, "\n%*d. %-*.*s%*s%*s%*u%*s",
             width[0], i,
             width[1], width[1] - 1, pCurSuite->pName,
@@ -545,8 +545,8 @@ static void list_tests(CU_pSuite pSuite)
   unsigned int uiCount;
   static int width[3];
 
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   if (0 == pSuite->uiNumberOfTests) {
     fprintf(stdout, "\n");
@@ -555,7 +555,7 @@ static void list_tests(CU_pSuite pSuite)
     return;
   }
 
-  assert(NULL != pSuite->pTest);
+  CU_always_assert(NULL != pSuite->pTest);
 
   /* only number of tests can change between calls */
   width[0] = (int)CU_number_width(pSuite->uiNumberOfTests) + 1;
@@ -575,7 +575,7 @@ static void list_tests(CU_pSuite pSuite)
   for (uiCount = 1, pCurTest = pSuite->pTest ;
        NULL != pCurTest ;
        uiCount++, pCurTest = pCurTest->pNext) {
-    assert(NULL != pCurTest->pName);
+    CU_always_assert(NULL != pCurTest->pName);
     fprintf(stdout, "\n%*u. %-*.*s%*s",
                     width[0], uiCount,
                     width[1], width[1]-1, pCurTest->pName,

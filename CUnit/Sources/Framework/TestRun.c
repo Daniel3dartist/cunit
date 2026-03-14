@@ -144,7 +144,7 @@ CU_BOOL CU_assertImplementation(CU_BOOL bValue,
                                 CU_BOOL bFatal)
 {
   /* these should always be non-NULL (i.e. a test run is in progress) */
-  assert(NULL != f_pCurSuite);
+  CU_always_assert(NULL != f_pCurSuite);
 
   ++f_run_summary.nAsserts;
   if (CU_FALSE == bValue) {

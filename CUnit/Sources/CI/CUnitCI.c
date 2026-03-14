@@ -55,7 +55,7 @@ static void cu_ci_suite_started(const CU_pSuite pSuite) {
 
 static void cu_ci_test_started(const CU_pTest pTest, const CU_pSuite pSuite)
 {
-    assert(pSuite && "called without a test suite");
+    CU_always_assert(pSuite && "called without a test suite");
     if (pTest && pTest->pName) {
       if (!CU_is_test_filtered(pTest)) {
         fprintf(stdout, _("\n     Running Test : %s .."), pTest->pName);
@@ -265,7 +265,7 @@ CU_EXPORT void CU_CI_add_suite(
 
     if (CU_registry_initialized() != CU_TRUE)
     {
-       assert(CU_initialize_registry() == CUE_SUCCESS && "CUnit Internal error");
+       CU_always_assert(CU_initialize_registry() == CUE_SUCCESS && "CUnit Internal error");
     }
     new_suite = CU_add_suite_with_setup_and_teardown(
             name,
@@ -279,6 +279,6 @@ CU_EXPORT void CU_CI_add_suite(
 
 CU_EXPORT void CU_CI_add_test(const char* name, CU_TestFunc test)
 {
-    assert(current_suite && "CU_CI_DEFINE_SUITE not called");
+    CU_always_assert(current_suite && "CU_CI_DEFINE_SUITE not called");
     CU_add_test(current_suite, name, test);
 }

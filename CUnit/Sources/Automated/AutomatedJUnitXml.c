@@ -120,7 +120,7 @@ static void format_testcase(CU_dstr *dst, const char *esc_name, CU_pSuite suite,
     CU_dstr failure_msg = {0};
     char *tmp_failure = NULL;
     CU_dstr_init(&failure_msg, _DEFAULT_REPORT_SIZE);
-    assert(failure);
+    CU_always_assert(failure);
     switch (failure->type) {
       case CUF_SuiteCleanupFailed:
         CU_dstr_putf(&failure_msg, "%s Suite-wide cleanup failed", suite->pName);
@@ -156,7 +156,7 @@ static void format_testcase(CU_dstr *dst, const char *esc_name, CU_pSuite suite,
 }
 
 CU_EXPORT void CU_automated_render_junit(char** outstr, const char* filename) {
-  assert(outstr && "No destination pointer");
+  CU_always_assert(outstr && "No destination pointer");
   *outstr = NULL;
   CU_pRunSummary summary = CU_get_run_summary();
   CU_pTestRegistry registry = CU_get_registry();

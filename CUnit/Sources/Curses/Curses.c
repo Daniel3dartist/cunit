@@ -434,7 +434,7 @@ static void show_detail_window_message(const char *msg)
       return;
     }
 
-    assert(256 >= strlen(msg));
+    CU_always_assert(256 >= strlen(msg));
     mvwprintw(details_pad.pPad, 0, 0, "%s", msg);
     refresh_details_window();
   }
@@ -448,8 +448,8 @@ static void refresh_run_summary_window(void)
   char szTemp[STRING_LENGTH];
 
   if (f_pCurrentTest && f_pCurrentSuite) {
-    assert(NULL != f_pCurrentTest->pName);
-    assert(NULL != f_pCurrentSuite->pName);
+    CU_always_assert(NULL != f_pCurrentTest->pName);
+    CU_always_assert(NULL != f_pCurrentSuite->pName);
     snprintf(szTemp, STRING_LENGTH, _(szRunSummary),
              f_pCurrentTest->pName, f_pCurrentSuite->pName);
   }
@@ -608,7 +608,7 @@ static STATUS curses_registry_level_run(CU_pTestRegistry pRegistry)
   if (NULL == pRegistry) {
     pRegistry = CU_get_registry();
   }
-  assert(NULL != pRegistry);
+  CU_always_assert(NULL != pRegistry);
 
   while (bContinue) {
     int option = toupper(getch());
@@ -630,7 +630,7 @@ static STATUS curses_registry_level_run(CU_pTestRegistry pRegistry)
         suite_num = atol(szSuiteNumber);
         pSuite = CU_get_suite_by_index(suite_num, pRegistry);
         if (NULL != pSuite) {
-          assert(NULL != pSuite->pName);
+          CU_always_assert(NULL != pSuite->pName);
           snprintf(szTemp, STRING_LENGTH, _("Suite '%s' selected."), pSuite->pName);
           show_detail_window_message(szTemp);
           if (STOP == curses_suite_level_run(pSuite)) {
@@ -714,9 +714,9 @@ static STATUS curses_suite_level_run(CU_pSuite pSuite)
   CU_pTest pTest = NULL;
   long test_num;
 
-  assert(NULL != pRegistry);
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pRegistry);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   f_szOptions = _(SUITE_OPTIONS);
   refresh_options_window();
@@ -894,7 +894,7 @@ static bool create_pad(APPPAD* pPad, WINDOW* pParent, unsigned int uiRows,
 {
   bool bStatus = false;
 
-  assert(pParent);
+  CU_always_assert(pParent);
   if (pPad->pPad) {
     delwin(pPad->pPad);
   }
@@ -943,8 +943,8 @@ static void show_suite_level_help(CU_pSuite pSuite)
 {
   char szTemp[STRING_LENGTH];
 
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   if (!create_pad(&details_pad, application_windows.pDetailsWin, 9, 256)) {
     return;
@@ -982,14 +982,14 @@ static void list_suites(CU_pTestRegistry pRegistry)
     pRegistry = CU_get_registry();
   }
 
-  assert(pRegistry);
+  CU_always_assert(pRegistry);
 
   if (0 == pRegistry->uiNumberOfSuites) {
     show_detail_window_message(_("No suites are registered."));
     return;
   }
 
-  assert(pRegistry->pSuite);
+  CU_always_assert(pRegistry->pSuite);
 
   if (!create_pad(&details_pad, application_windows.pDetailsWin, pRegistry->uiNumberOfSuites + 4, 256)) {
     return;
@@ -1015,7 +1015,7 @@ static void list_suites(CU_pTestRegistry pRegistry)
   mvwprintw(details_pad.pPad, 0, 0, "%s", szTemp);
 
   for (i = 0, pCurSuite = pRegistry->pSuite; pCurSuite; pCurSuite = pCurSuite->pNext, i++) {
-    assert(NULL != pCurSuite->pName);
+    CU_always_assert(NULL != pCurSuite->pName);
     snprintf(szTemp, STRING_LENGTH, "%*d. %-*.*s%*s%*s%*u%*s",
              width[0], i+1,
              width[1], width[1] - 1, pCurSuite->pName,
@@ -1044,8 +1044,8 @@ static void list_tests(CU_pSuite pSuite)
   char szTemp[STRING_LENGTH];
   static int width[3];
 
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   if (!create_pad(&details_pad, application_windows.pDetailsWin, pSuite->uiNumberOfTests + 5, 256)) {
     return;
@@ -1058,7 +1058,7 @@ static void list_tests(CU_pSuite pSuite)
     return;
   }
 
-  assert(pSuite->pTest);
+  CU_always_assert(pSuite->pTest);
 
   /* only number of tests can change between calls */
   width[0] = CU_number_width(pSuite->uiNumberOfTests) + 1;
@@ -1080,7 +1080,7 @@ static void list_tests(CU_pSuite pSuite)
   for (i = 0, pCurTest = pSuite->pTest ;
        NULL != pCurTest ;
        pCurTest = pCurTest->pNext, i++) {
-    assert(NULL != pCurTest->pName);
+    CU_always_assert(NULL != pCurTest->pName);
     snprintf(szTemp, STRING_LENGTH,
              "%*u. %-*.*s%*s",
              width[0], i + 1,
@@ -1109,7 +1109,7 @@ static void show_failures(void)
     return;
   }
 
-  assert(pFailure);
+  CU_always_assert(pFailure);
 
   if (!create_pad(&details_pad, application_windows.pDetailsWin, nFailures + 5, 256)) {
     return;
@@ -1192,7 +1192,7 @@ static CU_ErrorCode curses_run_all_tests(CU_pTestRegistry pRegistry)
   CU_pTestRegistry pOldRegistry = NULL;
   CU_ErrorCode result;
 
-  assert(pRegistry);
+  CU_always_assert(pRegistry);
 
   reset_run_parameters();
   f_uiTotalTests = pRegistry->uiNumberOfTests;
@@ -1339,7 +1339,7 @@ static void curses_all_tests_complete_message_handler(const CU_pFailureRecord pF
  */
 static void curses_suite_init_failure_message_handler(const CU_pSuite pSuite)
 {
-  assert(pSuite);
+  CU_always_assert(pSuite);
   f_uiTestsSkipped += pSuite->uiNumberOfTests;
   f_uiSuitesSkipped++;
 

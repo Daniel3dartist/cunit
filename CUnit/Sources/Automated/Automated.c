@@ -132,7 +132,7 @@ void CCU_automated_add_handlers(void)
  *=================================================================*/
 void CU_automated_run_tests(void)
 {
-  assert(NULL != CU_get_registry());
+  CU_always_assert(NULL != CU_get_registry());
 
   /* Ensure output makes it to screen at the moment of a SIGSEGV. */
   setvbuf(stdout, NULL, _IONBF, 0);
@@ -210,7 +210,7 @@ static void automated_run_all_tests(CU_pTestRegistry pRegistry)
 {
   CU_pTestRegistry pOldRegistry = NULL;
 
-  if (!bJUnitXmlOutput) assert(NULL != f_pTestResultFile);
+  if (!bJUnitXmlOutput) CU_always_assert(NULL != f_pTestResultFile);
 
   f_pRunningSuite = NULL;
 
@@ -288,14 +288,14 @@ static void automated_test_start_message_handler(const CU_pTest pTest, const CU_
 	char *szTempName = NULL;
 	size_t szTempName_len = 0;
 
-  assert(NULL != pTest);
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pTest);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   if (bJUnitXmlOutput)
     return;
 
-  assert(NULL != f_pTestResultFile);
+  CU_always_assert(NULL != f_pTestResultFile);
 
   /* write suite close/open tags if this is the 1st test for this szSuite */
   if ((NULL == f_pRunningSuite) || (f_pRunningSuite != pSuite)) {
@@ -337,21 +337,21 @@ static void automated_test_complete_message_handler(const CU_pTest pTest,
   size_t cur_len = 0;
   CU_pFailureRecord pTempFailure = pFailure;
 
-  assert(NULL != pTest);
-  assert(NULL != pTest->pName);
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pTest);
+  CU_always_assert(NULL != pTest->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   if (bJUnitXmlOutput)
     return;
 
-  assert(NULL != f_pTestResultFile);
+  CU_always_assert(NULL != f_pTestResultFile);
 
   if (NULL != pTempFailure) {
     while (NULL != pTempFailure) {
 
-      assert((NULL != pTempFailure->pSuite) && (pTempFailure->pSuite == pSuite));
-      assert((NULL != pTempFailure->pTest) && (pTempFailure->pTest == pTest));
+      CU_always_assert((NULL != pTempFailure->pSuite) && (pTempFailure->pSuite == pSuite));
+      CU_always_assert((NULL != pTempFailure->pTest) && (pTempFailure->pTest == pTest));
 
       /* expand temporary char buffer if need more room */
       if (NULL != pTempFailure->strCondition) {
@@ -410,7 +410,7 @@ static void automated_test_complete_message_handler(const CU_pTest pTest,
 }
 
 static void automated_suite_skipped_message_handler(const CU_pSuite pSuite) {
-  assert(pSuite);
+  CU_always_assert(pSuite);
   if (bJUnitXmlOutput) return;
 }
 
@@ -421,8 +421,8 @@ static void automated_suite_skipped_message_handler(const CU_pSuite pSuite) {
 static void automated_test_skipped_message_handler(const CU_pTest pTest,
                                                    const CU_pSuite pSuite)
 {
-  assert(NULL != pTest);
-  assert(NULL != pTest->pName);
+  CU_always_assert(NULL != pTest);
+  CU_always_assert(NULL != pTest->pName);
   assert(NULL != pSuite);
   assert(NULL != pSuite->pName);
   if (bJUnitXmlOutput) {

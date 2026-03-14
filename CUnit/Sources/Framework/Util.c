@@ -95,41 +95,12 @@ static int get_index(const char ch)
 
 size_t CU_translate_special_characters(const char *szSrc, char *szDest, size_t maxlen)
 {
-/* old implementation
-  size_t count = 0;
-	size_t src = 0;
-	size_t dest = 0;
-	size_t length = 0;
-	int conv_index;
-
-  assert(NULL != szSrc);
-  assert(NULL != szDest);
-
-	length = strlen(szSrc);
-	memset(szDest, 0, maxlen);
-	while ((dest < maxlen) && (src < length)) {
-
-		if ((-1 != (conv_index = get_index(szSrc[src]))) &&
-        ((dest + strlen(CU_bindings[conv_index].replacement)) < maxlen)) {
-			strcat(szDest, CU_bindings[conv_index].replacement);
-			dest += strlen(CU_bindings[conv_index].replacement);
-			++count;
-		} else {
-			szDest[dest++] = szSrc[src];
-		}
-
-		++src;
-	}
-
-	return count;
-*/
   size_t count = 0;
   size_t repl_len;
   int conv_index;
   char *dest_start = szDest;
-
-  assert(NULL != szSrc);
-  assert(NULL != szDest);
+  CU_always_assert(szSrc);
+  CU_always_assert(szDest);
 
   /* only process if destination buffer not 0-length */
   if (maxlen > 0) {
@@ -167,32 +138,30 @@ size_t CU_translate_special_characters(const char *szSrc, char *szDest, size_t m
 size_t CU_translated_strlen(const char* szSrc)
 {
 	size_t count = 0;
-  int conv_index;
-
-  assert(NULL != szSrc);
-
+	int conv_index;
+	CU_always_assert(NULL != szSrc);
 	while (*szSrc != '\0') {
-    if (-1 != (conv_index = get_index(*szSrc))) {
-      count += strlen(CU_bindings[conv_index].replacement);
-    } else {
-      ++count;
-    }
-    ++szSrc;
-  }
+		if (-1 != (conv_index = get_index(*szSrc))) {
+			count += strlen(CU_bindings[conv_index].replacement);
+		} else {
+			++count;
+		}
+		++szSrc;
+	}
 	return count;
 }
 
 /*------------------------------------------------------------------------*/
 int CU_compare_strings(const char* szSrc, const char* szDest)
 {
-  assert(NULL != szSrc);
-  assert(NULL != szDest);
+	CU_always_assert(NULL != szSrc);
+	CU_always_assert(NULL != szDest);
 
-	while (('\0' != *szSrc) && ('\0' != *szDest) && (toupper(*szSrc) == toupper(*szDest))) {
+	while (('\0' != *szSrc) && ('\0' != *szDest) && (toupper(*szSrc) == toupper(*szDest)))
+	{
 		szSrc++;
 		szDest++;
 	}
-
 	return (int)(*szSrc - *szDest);
 }
 
@@ -210,7 +179,7 @@ void CU_trim_left(char* szString)
 	char* szSrc = szString;
 	char* szDest = szString;
 
-	assert(NULL != szString);
+	CU_always_assert(NULL != szString);
 
 	/* Scan for the spaces in the starting of string. */
 	for (; '\0' != *szSrc; szSrc++, nOffset++) {
@@ -230,7 +199,7 @@ void CU_trim_right(char* szString)
 	size_t nLength;
 	char* szSrc = szString;
 
-	assert(NULL != szString);
+	CU_always_assert(NULL != szString);
 	nLength = strlen(szString);
 	/*
 	 * Scan for specs in the end of string.
@@ -245,11 +214,7 @@ void CU_trim_right(char* szString)
 /*------------------------------------------------------------------------*/
 size_t CU_number_width(int number)
 {
-	char buf[33];
-
-	snprintf(buf, 33, "%d", number);
-	buf[32] = '\0';
-	return (strlen(buf));
+	return snprintf(NULL, 0, "%d", number);
 }
 
 #ifdef _WIN32
@@ -260,14 +225,14 @@ const char* CU_get_basename(const char* path)
 {
   size_t path_len;
   size_t i;
-  assert(path && "expected a nul terminated path string");
+  CU_always_assert(path && "expected a nul terminated path string");
   path_len = strlen(path);
 
 #ifdef _WIN32
   (void) i;
   (void) path_len;
   /* use _splitpath to strip the file extension */
-  assert(path_len < _MAX_PATH);
+  CU_always_assert(path_len < _MAX_PATH);
   _splitpath(path, NULL, NULL, _exename_buf, NULL);
   return _exename_buf;
 #else
@@ -314,7 +279,7 @@ void * CU_xrealloc(void *p, size_t newsize, const char* origin)
 /* make a dstr */
 void CU_dstr_init(CU_dstr *dst, size_t initial_size) {
   if (!initial_size) initial_size++;
-  assert(dst);
+  CU_always_assert(dst);
   memset(dst, 0, sizeof(*dst));
   dst->buf = (char*) CU_xmalloc(initial_size, __func__);
   memset(dst->buf, 0, initial_size);
@@ -358,14 +323,14 @@ void CU_dstr_puts(CU_dstr *dst, const char *str) {
 }
 
 void CU_dstr_reset(CU_dstr *dst) {
-  assert(dst);
+  CU_always_assert(dst);
   free(dst->buf);
   memset(dst, 0, sizeof(*dst));
 }
 
 char* CU_dstr_release(CU_dstr *dst) {
   char *retval;
-  assert(dst);
+  CU_always_assert(dst);
   retval = dst->buf;
   dst->buf = NULL;
   CU_dstr_reset(dst);
@@ -398,12 +363,10 @@ int CU_dstr_putf(CU_dstr *dst, const char* format, ...) {
 
 char* CU_escape_string(const char* instr) {
   size_t len = CU_translated_strlen(instr) + 1;
-  char *sztmp = (char *)malloc(len);
-  assert (sztmp);
-  CU_translate_special_characters(instr, sztmp, len);
-  return sztmp;
+  char* outstr = CU_xmalloc(len, __func__);
+  CU_translate_special_characters(instr, outstr, len);
+  return outstr;
 }
-
 
 /** @} */
 

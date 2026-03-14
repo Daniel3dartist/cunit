@@ -230,13 +230,13 @@ static CU_ErrorCode basic_run_single_test(CU_pSuite pSuite, CU_pTest pTest)
  */
 static void basic_test_start_message_handler(const CU_pTest pTest, const CU_pSuite pSuite)
 {
-  assert(NULL != pSuite);
-  assert(NULL != pTest);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pTest);
 
   if (CU_BRM_VERBOSE == f_run_mode) {
-    assert(NULL != pTest->pName);
+    CU_always_assert(NULL != pTest->pName);
     if ((NULL == f_pRunningSuite) || (f_pRunningSuite != pSuite)) {
-      assert(NULL != pSuite->pName);
+      CU_always_assert(NULL != pSuite->pName);
       fprintf(stdout, "\n%s: %s", _("Suite"), pSuite->pName);
       fprintf(stdout, "\n  %s: %s ...", _("Test"), pTest->pName);
       f_pRunningSuite = pSuite;
@@ -267,8 +267,8 @@ static void basic_test_complete_message_handler(const CU_pTest pTest,
   CU_pFailureRecord pFailure = pFailureList;
   int i;
 
-  assert(NULL != pSuite);
-  assert(NULL != pTest);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pTest);
 
   if (NULL == pFailure) {
     if (CU_BRM_VERBOSE == f_run_mode) {
@@ -281,8 +281,8 @@ static void basic_test_complete_message_handler(const CU_pTest pTest,
         fprintf(stdout, _("FAILED"));
         break;
       case CU_BRM_NORMAL:
-        assert(NULL != pSuite->pName);
-        assert(NULL != pTest->pName);
+        CU_always_assert(NULL != pSuite->pName);
+        CU_always_assert(NULL != pTest->pName);
         fprintf(stdout, _("\nSuite %s, Test %s had failures:"), pSuite->pName, pTest->pName);
         break;
       default:  /* gcc wants all enums covered.  ok. */
@@ -318,8 +318,8 @@ static void basic_all_tests_complete_message_handler(const CU_pFailureRecord pFa
  */
 static void basic_suite_init_failure_message_handler(const CU_pSuite pSuite)
 {
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   if (CU_BRM_SILENT != f_run_mode)
     fprintf(stdout, _("\nWARNING - Suite initialization failed for '%s'."), pSuite->pName);
@@ -331,8 +331,8 @@ static void basic_suite_init_failure_message_handler(const CU_pSuite pSuite)
  */
 static void basic_suite_cleanup_failure_message_handler(const CU_pSuite pSuite)
 {
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   if (CU_BRM_SILENT != f_run_mode)
     fprintf(stdout, _("\nWARNING - Suite cleanup failed for '%s'."), pSuite->pName);

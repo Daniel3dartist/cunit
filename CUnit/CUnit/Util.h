@@ -252,5 +252,10 @@ char* CU_dstr_release(CU_dstr *dst);
  */
 int CU_dstr_putf(CU_dstr *dst, const char* format, ...);
 
+#define CU_always_assert(cond) \
+do { \
+  if (cond); else { fprintf(stderr, "CU_always_assert at " __FILE__ ":%d " #cond " failed\n", __LINE__); abort(); } \
+} while(0)
+
 #endif /* CUNIT_UTIL_H_SEEN */
 /** @} */
