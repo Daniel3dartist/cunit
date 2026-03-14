@@ -1,6 +1,6 @@
 
 /** @file
- * Funciton pointer prototypes.
+ * Function pointer prototypes.
  */
 /** @addtogroup Framework
  * @{
