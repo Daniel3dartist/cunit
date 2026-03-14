@@ -49,6 +49,8 @@
 #define CUNIT_UTIL_H_SEEN
 
 #include <stdlib.h>
+#include <stdarg.h>
+#include <string.h>
 #include "CUnit/CUnit.h"
 
 #ifdef __cplusplus
@@ -165,6 +167,89 @@ void test_cunit_Util(void);
 /**< Deprecated (version 1). @deprecated Use CU_trim(). */
 
 #endif  /* USE_DEPRECATED_CUNIT_NAMES */
+
+#define CU_DSTR_REALLOC_INCREASE 2048
+
+/* crude dynamic string buffer */
+typedef struct {
+ char *buf;
+ unsigned end; /* the offset in buf of the nul terminator */
+ size_t size;
+} CU_dstr;
+
+/**
+ * allocate memory of size sz, calls abort() on failure.
+ * @param sz required size
+ * @param origin calling function name
+ * @return
+ */
+void * CU_xmalloc(size_t sz, const char* origin);
+
+/**
+ * re-allocate a pointer allocated by malloc, calls abort() on failure.
+ * @param p pointer to resize
+ * @param newsize new size
+ * @param origin calling function name
+ * @return
+ */
+void * CU_xrealloc(void *p, size_t newsize, const char* origin);
+
+/**
+ * Return a new string where the content is the escaped version of instr
+ * @param instr
+ * @return
+ */
+char* CU_escape_string(const char* instr);
+
+/**
+ * Initialize a dynamic string
+ * @param dst
+ * @param initial_size
+ */
+void CU_dstr_init(CU_dstr *dst, size_t initial_size);
+
+/**
+ * Ensure the dynamic string is large enough to add count chars.
+ * @param dst
+ * @param count
+ */
+void CU_dstr_ensure(CU_dstr *dst, size_t count);
+
+/**
+ * Append count chars from str to dst
+ * @param dst
+ * @param str
+ * @param count
+ */
+void CU_dstr_snputs(CU_dstr *dst, const char* str, size_t count);
+/**
+ * Append str to dst
+ * @param dst
+ * @param str
+ */
+
+void CU_dstr_puts(CU_dstr *dst, const char *str);
+/**
+ * Set the size of dst to zero, does not free memory
+ * @param dst
+ */
+
+void CU_dstr_reset(CU_dstr *dst);
+/**
+ * Get the string buffer in dst and take over the ownership of it, frees the dstr structure but not buf
+ * @param dst
+ * @return
+ */
+char* CU_dstr_release(CU_dstr *dst);
+
+/**
+ * Write formatted strings to dst
+ * @param dst
+ * @param format
+ * @param ...
+ * @return
+ */
+int CU_dstr_putf(CU_dstr *dst, const char* format, ...);
 
 #endif /* CUNIT_UTIL_H_SEEN */
 /** @} */

@@ -289,6 +289,122 @@ const char* CU_get_basename(const char* path)
 #endif
 }
 
+void * CU_xmalloc(size_t sz, const char* origin)
+{
+	if (!sz) sz++; // AIX returns NULL for malloc(0)
+	void *p = malloc(sz);
+	if (!p) {
+		fprintf(stderr, "CU_xmalloc %lu bytes failed [%s], aborting.\n", sz, origin);
+		abort();
+	}
+	return p;
+}
+
+void * CU_xrealloc(void *p, size_t newsize, const char* origin)
+{
+	void *np = realloc(p, newsize);
+	if (!np)
+	{
+		fprintf(stderr, "CU_xrealloc %lu bytes failed [%s], aborting.\n", newsize, origin);
+		abort();
+	}
+	return np;
+}
+
+/* make a dstr */
+void CU_dstr_init(CU_dstr *dst, size_t initial_size) {
+  if (!initial_size) initial_size++;
+  assert(dst);
+  memset(dst, 0, sizeof(*dst));
+  dst->buf = (char*) CU_xmalloc(initial_size, __func__);
+  memset(dst->buf, 0, initial_size);
+  dst->end = 0;
+  dst->size = initial_size;
+}
+
+/* make sure there is enough space left to add count bytes */
+void CU_dstr_ensure(CU_dstr *dst, size_t count) {
+  size_t newsize = 0;
+  if (!dst->buf) {
+    CU_dstr_init(dst, dst->size + count);
+  }
+  count++;
+  if (dst->end + count >= dst->size) {
+    if (count < CU_DSTR_REALLOC_INCREASE) {
+      count = CU_DSTR_REALLOC_INCREASE;
+    }
+    newsize = dst->size + count;
+  	dst->buf = (char*) CU_xrealloc(dst->buf, newsize, __func__);
+    dst->size = newsize;
+  }
+}
+
+/* append str to dst */
+void CU_dstr_snputs(CU_dstr *dst, const char* str, size_t count) {
+  unsigned i;
+  CU_dstr_ensure(dst, count);
+
+  for (i = 0; i < count; i++) {
+    dst->buf[dst->end++] = str[i];
+  }
+  dst->buf[dst->end] = 0;
+}
+
+void CU_dstr_puts(CU_dstr *dst, const char *str) {
+  size_t len = strlen(str);
+  if (len) {
+    CU_dstr_snputs(dst, str, len);
+  }
+}
+
+void CU_dstr_reset(CU_dstr *dst) {
+  assert(dst);
+  free(dst->buf);
+  memset(dst, 0, sizeof(*dst));
+}
+
+char* CU_dstr_release(CU_dstr *dst) {
+  char *retval;
+  assert(dst);
+  retval = dst->buf;
+  dst->buf = NULL;
+  CU_dstr_reset(dst);
+  return retval;
+}
+
+int CU_dstr_putf(CU_dstr *dst, const char* format, ...) {
+  va_list args;
+  va_list args_copy;
+#if !(defined(_WIN32) || defined(__CYGWIN__))
+  char tmp_buf[2];
+#endif
+  int need = 0;
+  int rv;
+  va_start(args, format);
+  va_copy(args_copy, args);
+
+#if defined(_WIN32) || defined(__CYGWIN__)
+  need = _vscprintf(format, args);
+#else
+  need = vsnprintf(tmp_buf, 2, format, args);
+#endif
+
+  CU_dstr_ensure(dst, need + 1);
+  rv = vsnprintf(dst->buf + dst->end, dst->size - dst->end, format, args_copy);
+  dst->end = dst->end + need;
+  va_end(args);
+  return rv;
+}
+
+char* CU_escape_string(const char* instr) {
+  size_t len = CU_translated_strlen(instr) + 1;
+  char *sztmp = (char *)malloc(len);
+  assert (sztmp);
+  CU_translate_special_characters(instr, sztmp, len);
+  return sztmp;
+}
+
+
 /** @} */
 
 #ifdef CUNIT_BUILD_TESTS
