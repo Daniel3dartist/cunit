@@ -32,7 +32,6 @@
 #include "CUnit/TestDB.h"
 #include "CUnit/Util.h"
 #include <stdlib.h>
-#include <assert.h>
 
 #define _DEFAULT_REPORT_SIZE 512
 

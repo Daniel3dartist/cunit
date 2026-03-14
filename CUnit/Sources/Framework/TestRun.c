@@ -77,7 +77,6 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include <assert.h>
 #include <stdio.h>
 #include <setjmp.h>
 #include <time.h>
@@ -173,8 +172,7 @@ void CU_SkipImplementation(CU_BOOL value,
                            const char *strFunction)
 {
   /* these should always be non-NULL (i.e. a test run is in progress) */
-  assert(NULL != f_pCurSuite);
-
+  CU_always_assert(NULL != f_pCurSuite);
 
   if (value) {
     /* skip the current test or suite */
@@ -712,7 +710,7 @@ CU_EXPORT void CU_print_run_results(FILE *file)
 {
   char *summary_string;
 
-  assert(NULL != file);
+  CU_always_assert(NULL != file);
   summary_string = CU_get_run_results_string();
   if (NULL != summary_string) {
     fprintf(file, "%s", summary_string);
@@ -731,8 +729,8 @@ CU_EXPORT char * CU_get_run_results_string(void)
   size_t max_result_len = 8192;
   char *result;
 
-  assert(NULL != s);
-  assert(NULL != CU_get_registry());
+  CU_always_assert(NULL != s);
+  CU_always_assert(NULL != CU_get_registry());
 
   result = CU_MALLOC(max_result_len);
   if (result) {
@@ -801,7 +799,7 @@ static void add_failure(CU_pFailureRecord* ppFailure,
 {
   CU_pFailureRecord pFailureNew = NULL;
 
-  assert(NULL != ppFailure);
+  CU_always_assert(NULL != ppFailure);
 
   pFailureNew = (CU_pFailureRecord)CU_MALLOC(sizeof(CU_FailureRecord));
 
@@ -878,8 +876,8 @@ static void add_failure(CU_pFailureRecord* ppFailure,
  */
 static void clear_previous_results(CU_pRunSummary pRunSummary, CU_pFailureRecord* ppFailure)
 {
-  assert(NULL != pRunSummary);
-  assert(NULL != ppFailure);
+  CU_always_assert(NULL != pRunSummary);
+  CU_always_assert(NULL != ppFailure);
 
   pRunSummary->nSuitesRun = 0;
   pRunSummary->nSuitesFailed = 0;
@@ -961,8 +959,8 @@ static CU_ErrorCode run_single_suite(CU_pSuite pSuite, CU_pRunSummary pRunSummar
   CU_ErrorCode result = CUE_SUCCESS;
   CU_ErrorCode result2 = CUE_SUCCESS;
 
-  assert(NULL != pSuite);
-  assert(NULL != pRunSummary);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pRunSummary);
 
   nStartFailures = pRunSummary->nFailureRecords;
 
@@ -1115,10 +1113,10 @@ static CU_ErrorCode run_single_test(CU_pTest pTest, CU_pRunSummary pRunSummary)
   CU_ErrorCode result = CUE_SUCCESS;
   jmp_buf* buf = NULL;
 
-  assert(NULL != f_pCurSuite);
-  assert(CU_FALSE != f_pCurSuite->fActive);
-  assert(NULL != pTest);
-  assert(NULL != pRunSummary);
+  CU_always_assert(NULL != f_pCurSuite);
+  CU_always_assert(CU_FALSE != f_pCurSuite->fActive);
+  CU_always_assert(NULL != pTest);
+  CU_always_assert(NULL != pRunSummary);
 
   nStartFailures = pRunSummary->nFailureRecords;
 
@@ -1135,7 +1133,7 @@ static CU_ErrorCode run_single_test(CU_pTest pTest, CU_pRunSummary pRunSummary)
   /* run test if it is active */
   if (CU_FALSE != pTest->fActive) {
     buf = CU_CALLOC(1, sizeof(*buf));
-    assert(buf && "failed to allocate test jmp_buf");
+    CU_always_assert(buf && "failed to allocate test jmp_buf");
 
     pTest->dStarted = CU_get_clock_sec();
     if (f_pCurSuite->fSkipped != CU_TRUE) {

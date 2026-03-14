@@ -49,7 +49,6 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <ctype.h>
-#include <assert.h>
 #include <string.h>
 #include <curses.h>
 

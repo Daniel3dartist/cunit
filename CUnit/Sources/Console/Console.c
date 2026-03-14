@@ -53,7 +53,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
-#include <assert.h>
 #include <string.h>
 
 #include "CUnit/CUnit.h"
@@ -631,10 +630,10 @@ static void show_failures(void)
  */
 static void console_test_start_message_handler(const CU_pTest pTest, const CU_pSuite pSuite)
 {
-  assert(NULL != pTest);
-  assert(NULL != pTest->pName);
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pTest);
+  CU_always_assert(NULL != pTest->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   /* Comparing the Addresses rather than the Group Names. */
   if ((NULL == f_pRunningSuite) || (f_pRunningSuite != pSuite)) {
@@ -684,8 +683,8 @@ static void console_all_tests_complete_message_handler(const CU_pFailureRecord p
  */
 static void console_suite_init_failure_message_handler(const CU_pSuite pSuite)
 {
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   fprintf(stdout,
           _("\nWARNING - Suite initialization failed for '%s'."), pSuite->pName);
@@ -702,8 +701,8 @@ static void console_suite_init_skipped_message_handler(const CU_pSuite pSuite) {
  */
 static void console_suite_cleanup_failure_message_handler(const CU_pSuite pSuite)
 {
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   fprintf(stdout, _("\nWARNING - Suite cleanup failed for '%s'."), pSuite->pName);
 }

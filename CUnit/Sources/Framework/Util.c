@@ -49,7 +49,6 @@
 
 #include <stdio.h>
 #include <ctype.h>
-#include <assert.h>
 #include <string.h>
 #include "CUnit/Util.h"
 

@@ -5,7 +5,6 @@
  * spurious memory leaks of intenral CUnit data.
  *
  */
-#include <assert.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -15,13 +14,13 @@
 
 #define MAX_HANDLERS 128
 
-typedef struct _handler_container {
+typedef struct {
     int used;
     CCU_MessageHandler h;
-} _handler_container;
+} cu_handler_container;
 
 /* handlers that can be dished out */
-static _handler_container handler_pool[MAX_HANDLERS];
+static cu_handler_container handler_pool[MAX_HANDLERS];
 
 /* handlsers in use */
 static CCU_MessageHandler* handlers[CUMSG_MAX];

@@ -50,9 +50,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <ctype.h>
 #include <errno.h>
-#include <assert.h>
 #include <string.h>
 #include <time.h>
 
@@ -162,7 +160,7 @@ static PMEMORY_EVENT add_memory_event(PMEMORY_NODE pMemoryNode,
   PMEMORY_EVENT pMemoryEvent = NULL;
   PMEMORY_EVENT pTempEvent = NULL;
 
-  assert (NULL != pMemoryNode);
+  CU_always_assert(NULL != pMemoryNode);
 
   /* create and set up the new event */
   pMemoryEvent = (PMEMORY_EVENT)malloc(sizeof(MEMORY_EVENT));

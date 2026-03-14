@@ -53,7 +53,6 @@
 #endif
 
 #include <stdio.h>
-#include <assert.h>
 #include <string.h>
 #include <time.h>
 
@@ -423,13 +422,13 @@ static void automated_test_skipped_message_handler(const CU_pTest pTest,
 {
   CU_always_assert(NULL != pTest);
   CU_always_assert(NULL != pTest->pName);
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
   if (bJUnitXmlOutput) {
     return;
   }
 
-  assert(NULL != f_pTestResultFile);
+  CU_always_assert(NULL != f_pTestResultFile);
 
   fprintf(f_pTestResultFile,
           "        <CUNIT_RUN_TEST_RECORD> \n"
@@ -451,15 +450,15 @@ static void automated_all_tests_complete_message_handler(const CU_pFailureRecord
 
   CU_UNREFERENCED_PARAMETER(pFailure);  /* not used */
 
-  assert(NULL != pRegistry);
-  assert(NULL != pRunSummary);
+  CU_always_assert(NULL != pRegistry);
+  CU_always_assert(NULL != pRunSummary);
 
   if (bJUnitXmlOutput) {
     CU_automated_finish_junit(CU_automated_get_junit_filename());
     return;
   }
 
-  assert(NULL != f_pTestResultFile);
+  CU_always_assert(NULL != f_pTestResultFile);
 
   if ((NULL != f_pRunningSuite) && (CU_TRUE == f_bWriting_CUNIT_RUN_SUITE)) {
     fprintf(f_pTestResultFile,
@@ -530,12 +529,12 @@ static void automated_all_tests_complete_message_handler(const CU_pFailureRecord
  */
 static void automated_suite_init_failure_message_handler(const CU_pSuite pSuite)
 {
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   if (bJUnitXmlOutput) return;
 
-  assert(NULL != f_pTestResultFile);
+  CU_always_assert(NULL != f_pTestResultFile);
 
   if (CU_TRUE == f_bWriting_CUNIT_RUN_SUITE) {
     fprintf(f_pTestResultFile,
@@ -561,12 +560,12 @@ static void automated_suite_init_failure_message_handler(const CU_pSuite pSuite)
  */
 static void automated_suite_cleanup_failure_message_handler(const CU_pSuite pSuite)
 {
-  assert(NULL != pSuite);
-  assert(NULL != pSuite->pName);
+  CU_always_assert(NULL != pSuite);
+  CU_always_assert(NULL != pSuite->pName);
 
   if (bJUnitXmlOutput) return;
 
-  assert(NULL != f_pTestResultFile);
+  CU_always_assert(NULL != f_pTestResultFile);
 
   if (CU_TRUE == f_bWriting_CUNIT_RUN_SUITE) {
     fprintf(f_pTestResultFile,
@@ -595,7 +594,7 @@ static CU_ErrorCode uninitialize_result_file(void) {
     time_t tTime = 0;
   if (bJUnitXmlOutput) { return CU_get_error(); }
 
-  assert(NULL != f_pTestResultFile);
+  CU_always_assert(NULL != f_pTestResultFile);
 
   CU_set_error(CUE_SUCCESS);
 
@@ -675,7 +674,7 @@ static CU_ErrorCode automated_list_all_tests(CU_pTestRegistry pRegistry, const c
 
     pSuite = pRegistry->pSuite;
     while (NULL != pSuite) {
-      assert(NULL != pSuite->pName);
+      CU_always_assert(NULL != pSuite->pName);
       pTest = pSuite->pTest;
 
       fprintf(pTestListFile,
@@ -696,7 +695,7 @@ static CU_ErrorCode automated_list_all_tests(CU_pTestRegistry pRegistry, const c
       fprintf(pTestListFile,
               "      <CUNIT_ALL_TEST_LISTING_SUITE_TESTS> \n");
       while (NULL != pTest) {
-        assert(NULL != pTest->pName);
+        CU_always_assert(NULL != pTest->pName);
         fprintf(pTestListFile,
                 "        <TEST_CASE_DEFINITION> \n"
                 "          <TEST_CASE_NAME> %s </TEST_CASE_NAME> \n"
