@@ -259,7 +259,7 @@ void * CU_xmalloc(size_t sz, const char* origin)
 	if (!sz) sz++; // AIX returns NULL for malloc(0)
 	void *p = malloc(sz);
 	if (!p) {
-		fprintf(stderr, "CU_xmalloc %lu bytes failed [%s], aborting.\n", sz, origin);
+		fprintf(stderr, "CU_xmalloc %zu bytes failed [%s], aborting.\n", sz, origin);
 		abort();
 	}
 	return p;
@@ -270,7 +270,7 @@ void * CU_xrealloc(void *p, size_t newsize, const char* origin)
 	void *np = realloc(p, newsize);
 	if (!np)
 	{
-		fprintf(stderr, "CU_xrealloc %lu bytes failed [%s], aborting.\n", newsize, origin);
+		fprintf(stderr, "CU_xrealloc %zu bytes failed [%s], aborting.\n", newsize, origin);
 		abort();
 	}
 	return np;
