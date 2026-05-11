@@ -73,11 +73,7 @@ static void cu_ci_test_completed(const CU_pTest pTest,
                                  const CU_pSuite pSuite,
                                  const CU_pFailureRecord pFailure)
 {
-    if (pFailure) {
-        fprintf(stdout, _("FAILED"));
-    } else {
-        fprintf(stdout, _("PASSED"));
-    }
+    fprintf(stdout, _("%s %fs"), pFailure ? "FAILED" : "PASSED", pTest->dEnded - pTest->dStarted);
 }
 
 static void cu_ci_suite_setup_failed(const CU_pSuite pSuite)
