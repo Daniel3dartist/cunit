@@ -6,7 +6,7 @@
 .macos-job:
   tags:
     - saas-macos-medium-m1
-  image: macos-14-xcode-15
+  image: macos-26-xcode-26
   before_script:
     - brew update
     - brew install cmake
